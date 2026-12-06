@@ -1,0 +1,3 @@
+*.cfg text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf

@@ -1,0 +1,65 @@
+
+services:
+  node1:
+    image: cockroachdb/cockroach:v23.1.0
+    container_name: cockroach-node1
+    hostname: node1
+    command:
+      - start
+      - --insecure
+      - --join=node1:26257,node2:26257,node3:26257
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=node1:26257
+      - --http-addr=0.0.0.0:8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - node1-data:/cockroach/cockroach-data
+    restart: unless-stopped
+
+  node2:
+    image: cockroachdb/cockroach:v23.1.0
+    container_name: cockroach-node2
+    hostname: node2
+    command:
+      - start
+      - --insecure
+      - --join=node1:26257,node2:26257,node3:26257
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=node2:26257
+      - --http-addr=0.0.0.0:8080
+    volumes:
+      - node2-data:/cockroach/cockroach-data
+    restart: unless-stopped
+
+  node3:
+    image: cockroachdb/cockroach:v23.1.0
+    container_name: cockroach-node3
+    hostname: node3
+    command:
+      - start
+      - --insecure
+      - --join=node1:26257,node2:26257,node3:26257
+      - --listen-addr=0.0.0.0:26257
+      - --advertise-addr=node3:26257
+      - --http-addr=0.0.0.0:8080
+    volumes:
+      - node3-data:/cockroach/cockroach-data
+    restart: unless-stopped
+  haproxy:
+    image: haproxy:2.8
+    container_name: haproxy
+    depends_on:
+      - node1
+      - node2
+      - node3
+    ports:
+      - "26257:26257"
+      - "8404:8404"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    restart: unless-stopped
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
