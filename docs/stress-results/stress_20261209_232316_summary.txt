@@ -1,0 +1,25 @@
+STRESS TEST SUMMARY
+====================================
+project: "Distributed Banking System"
+component: "transfer stress test"
+started_at_utc: "2026-12-09T21:21:45.551113+00:00"
+duration_seconds: 90.037
+workers: 10
+account_pairs: 10
+amount_per_transfer_egp: "1.00"
+total_transfers_attempted: 12431
+successful_transfers: 12431
+failed_transfers: 0
+failure_rate_percent: 0.0
+throughput_successful_transfers_per_second: 138.065
+latency_ms: {"min": 23.821, "mean": 72.396, "p50": 51.235, "p95": 92.38, "p99": 138.923, "max": 19531.372}
+outcome_counts: {"OK": 12431}
+node_connection_distribution_probe: {"connections_per_node": {"2": 10, "1": 10, "3": 10}, "probe_errors": []}
+retry_counters_before: {"transactions": 0, "retries": 0, "exhausted": 0}
+retry_counters_after: {"transactions": 12431, "retries": 55, "exhausted": 0}
+retries_during_test: 55
+retry_exhaustions_during_test: 0
+ledger_reconciliation: {"mismatched_accounts": 0, "negative_balances": 0}
+fault_injection_events: [{"event": "node_stopped", "node": "cockroach-node2", "time": "2026-12-09T21:22:09.018143+00:00"}, {"event": "node_restarted", "node": "cockroach-node2", "time": "2026-12-09T21:22:24.311931+00:00"}]
+test_account_ids: ["83db402b-7acf-438a-a81d-2eadd7b811e1", "70671497-a97f-4cf0-a3d3-c7e39d45a785", "c7bd4a87-2c4f-487b-9122-01852197f1ec", "a23678d2-3ed0-485c-b058-7d734fbd094a", "ce102629-7270-4060-a038-358c0648a47f", "d28bc1b4-1ec7-47cf-a3f1-59a02f3ad8a5", "ba34d42a-4521-4e7a-b29e-41a9ff3a7063", "1da334c3-1f57-4af7-9d4e-7e4e8647a001", "66a36ee7-44be-4450-ae85-1f8830c9f2af", "4ecaa01a-b84a-4bd1-9e31-829c6bc18132", "a1014575-ca8f-40e8-b707-c7258e077c24", "4254f3c8-5311-4bb0-a682-bffd0a899217", "c2b19ffe-c597-403e-a515-838619291260", "32e99f81-6b08-48a1-8de6-f873f737beff", "7a67f58c-ff49-44e9-b5d9-f97adfdb9270", "05d00f01-5c9d-4725-ba0a-f83b3264fb22", "be2acb11-236f-4ac6-985a-a32c73922a9a", "cd58a7c3-3ca6-43cb-b32e-828436279f92", "63d2be44-35d9-458b-a87f-6623c3d98d1b", "4658443d-f3fa-409e-a359-5648869ab603"]
+notes: ["Transfers run in this process, so the retry counters are the ones from app.retry.stats for this run.", "Node distribution is sampled with fresh SQL connections through HAProxy; it is not CPU utilisation.", "For CPU, memory and leaseholder numbers, capture the CockroachDB Admin UI during the same run.", "Only accounts created by this script are used; seeded accounts are not modified."]

@@ -1,0 +1,25 @@
+STRESS TEST SUMMARY
+====================================
+project: "Distributed Banking System"
+component: "transfer stress test"
+started_at_utc: "2026-12-09T21:38:54.163858+00:00"
+duration_seconds: 60.07
+workers: 6
+account_pairs: 6
+amount_per_transfer_egp: "1.00"
+total_transfers_attempted: 8079
+successful_transfers: 8079
+failed_transfers: 0
+failure_rate_percent: 0.0
+throughput_successful_transfers_per_second: 134.493
+latency_ms: {"min": 22.071, "mean": 44.591, "p50": 36.35, "p95": 86.546, "p99": 139.746, "max": 428.671}
+outcome_counts: {"OK": 8079}
+node_connection_distribution_probe: {"connections_per_node": {"2": 10, "3": 10, "1": 10}, "probe_errors": []}
+retry_counters_before: {"transactions": 0, "retries": 0, "exhausted": 0}
+retry_counters_after: {"transactions": 8079, "retries": 15, "exhausted": 0}
+retries_during_test: 15
+retry_exhaustions_during_test: 0
+ledger_reconciliation: {"mismatched_accounts": 0, "negative_balances": 0}
+fault_injection_events: [{"event": "node_stopped", "node": "cockroach-node2", "time": "2026-12-09T21:39:12.574363+00:00"}, {"event": "node_restarted", "node": "cockroach-node2", "time": "2026-12-09T21:39:28.002433+00:00"}]
+test_account_ids: ["5503c421-94ed-4fd3-acb2-48b7a7192427", "dba4b110-f537-43cb-86a3-8aca81d84df5", "88c101f3-5394-4e09-baa2-ec7e8c2b9251", "6fc241a6-8214-4fc4-a2ec-7c027988478e", "13d3c0bd-a63f-430c-a090-b82c1d66407d", "16d9d846-0064-4558-aac4-aee5968d5132", "55a1e4e0-f052-4e16-972b-4ef75bbcbfcf", "233ac8f7-b9d3-47bf-b0af-06cefc64ac75", "74226b9a-67b2-48c5-8a4c-3e3fd5a5eb0a", "889fb60c-f8a6-4055-85f1-5c410659fec7", "45f64f0a-8ce4-4ae6-ac38-674719c7ab62", "f0bd39c0-3321-4909-9868-91086c785984"]
+notes: ["Transfers run in this process, so the retry counters are the ones from app.retry.stats for this run.", "Node distribution is sampled with fresh SQL connections through HAProxy; it is not CPU utilisation.", "For CPU, memory and leaseholder numbers, capture the CockroachDB Admin UI during the same run.", "Only accounts created by this script are used; seeded accounts are not modified."]

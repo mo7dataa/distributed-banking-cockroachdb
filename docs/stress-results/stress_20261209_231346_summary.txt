@@ -1,0 +1,25 @@
+STRESS TEST SUMMARY
+====================================
+project: "Distributed Banking System"
+component: "transfer stress test"
+started_at_utc: "2026-12-09T21:12:45.779461+00:00"
+duration_seconds: 60.04
+workers: 20
+account_pairs: 20
+amount_per_transfer_egp: "1.00"
+total_transfers_attempted: 13336
+successful_transfers: 13336
+failed_transfers: 0
+failure_rate_percent: 0.0
+throughput_successful_transfers_per_second: 222.12
+latency_ms: {"min": 43.593, "mean": 89.968, "p50": 85.599, "p95": 128.941, "p99": 185.925, "max": 435.933}
+outcome_counts: {"OK": 13336}
+node_connection_distribution_probe: {"connections_per_node": {"2": 10, "1": 10, "3": 10}, "probe_errors": []}
+retry_counters_before: {"transactions": 0, "retries": 0, "exhausted": 0}
+retry_counters_after: {"transactions": 13336, "retries": 0, "exhausted": 0}
+retries_during_test: 0
+retry_exhaustions_during_test: 0
+ledger_reconciliation: {"mismatched_accounts": 0, "negative_balances": 0}
+fault_injection_events: []
+test_account_ids: ["2374404a-2f10-4330-a606-2e9447838b8e", "471b6d05-53b3-401f-906e-fb861f678a2e", "72a90481-5769-4714-bd8f-ad9c0d779ae9", "b979752a-9155-4dcb-bb37-13e3626b3345", "6bac3835-8aab-41a7-84d4-5730b2df5666", "62a3c20c-e8fe-442a-970e-0e23d7e8398e", "89d5a671-9d77-4ea7-bcab-9a773a3025bf", "84f2b709-79a4-42d0-a98c-0d7908a9f655", "d4a13b42-3b26-406d-aa8c-82005e5392a0", "e72d7e34-e0e2-49aa-a102-c9fdc0b3efe2", "80f8e45a-1130-44fc-a8a9-3f8151c7c4ce", "503b90c1-24f0-4dac-8d5b-b6dcbe077ece", "88176b04-f919-420c-9e31-40ce05c8a34b", "0102205b-ddd8-4c12-a1e5-0eae0692d26d", "323ff312-d559-4a50-b14c-4e9fc37679c7", "c8cc46a6-9581-4374-967f-00dacabf3b51", "9f8736d2-89c9-4bf0-94fe-a013104f75e3", "11fd0b82-d1ca-494c-9100-b32ead9f94a0", "d6b740f5-e1f4-45bd-9a2d-982e70583a5a", "caac55c6-52a5-431f-aaa2-098ece1e7e57", "4e3fc5f1-1a5c-4199-8820-32f6842c8535", "bc0de56f-1231-4a95-97de-f3fcce27e3b2", "5329e5e6-ba46-4bf4-a595-cbe786134c71", "0dbabb80-c5c7-4429-8cb9-d44570bf4029", "2811fa2d-57ab-4c62-91df-67af4d8c5e8f", "fcf62fe0-9904-425f-b151-ca2e599ac256", "b978beb0-972a-4d7b-a484-078517b67c7d", "fe3d3cb4-415a-414a-b7cd-fb7db6558bfa", "3956e488-d8fd-4f49-8fb8-562363dc25c6", "166b5eb2-73ee-4f6b-9493-79727a01a26b", "f472c587-bc1c-4ec2-aa4d-69c41184155c", "2ea48c1f-fa20-47de-ab62-e58e636c0c03", "45bae596-503a-44ba-a0da-771f3bd4d8c4", "b1a8ab49-04a2-4ee3-aafa-3aa4e41947a6", "818c0480-390f-41c2-b959-87960bdce90a", "58ae27f5-cde8-44cc-b95a-7bc9ce8290cb", "2bfd3cf3-dcdf-4737-a58e-640dcd3508da", "63c2fff8-bf13-476c-b045-58b34934ae1e", "7c57cd80-d5ba-451e-8c07-3811149c3a40", "71b45beb-a465-41ff-8d38-c9de1eac4460"]
+notes: ["Transfers run in this process, so the retry counters are the ones from app.retry.stats for this run.", "Node distribution is sampled with fresh SQL connections through HAProxy; it is not CPU utilisation.", "For CPU, memory and leaseholder numbers, capture the CockroachDB Admin UI during the same run.", "Only accounts created by this script are used; seeded accounts are not modified."]

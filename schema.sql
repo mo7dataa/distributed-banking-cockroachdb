@@ -1,7 +1,6 @@
 -- =============================================================================
 -- Simple Banking Transfer System  |  CockroachDB v23.1
--- Distributed Database Systems (Fall 2026)  |  Member 1: Database Design
---
+ --
 -- Run:   cockroach sql --insecure --host=<haproxy-or-node>:26257 -f schema.sql
 -- The script is idempotent (safe to run more than once).
 -- =============================================================================
