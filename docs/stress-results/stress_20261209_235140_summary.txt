@@ -1,0 +1,25 @@
+STRESS TEST SUMMARY
+====================================
+project: "Distributed Banking System"
+component: "transfer stress test"
+started_at_utc: "2026-12-09T21:50:59.995306+00:00"
+duration_seconds: 39.924
+workers: 20
+account_pairs: 2
+amount_per_transfer_egp: "1.00"
+total_transfers_attempted: 418
+successful_transfers: 364
+failed_transfers: 54
+failure_rate_percent: 12.919
+throughput_successful_transfers_per_second: 9.117
+latency_ms: {"min": 22.779, "mean": 1676.924, "p50": 108.28, "p95": 10551.662, "p99": 12779.979, "max": 13581.262}
+outcome_counts: {"OK": 364, "RETRY_EXHAUSTED": 54}
+node_connection_distribution_probe: {"connections_per_node": {"3": 10, "1": 10, "2": 10}, "probe_errors": []}
+retry_counters_before: {"transactions": 0, "retries": 0, "exhausted": 0}
+retry_counters_after: {"transactions": 364, "retries": 1370, "exhausted": 54}
+retries_during_test: 1370
+retry_exhaustions_during_test: 54
+ledger_reconciliation: {"mismatched_accounts": 0, "negative_balances": 0}
+fault_injection_events: []
+test_account_ids: ["bd9d3195-f63b-4920-a31a-5291a9ad25c1", "9d07ae4e-794a-44bf-b75d-a16be3ab4d1b", "86947636-ab21-4af2-8615-220661bbee03", "503cd464-6213-4fb5-9546-d410263ac8e8"]
+notes: ["Transfers run in this process, so the retry counters are the ones from app.retry.stats for this run.", "Node distribution is sampled with fresh SQL connections through HAProxy; it is not CPU utilisation.", "For CPU, memory and leaseholder numbers, capture the CockroachDB Admin UI during the same run.", "Only accounts created by this script are used; seeded accounts are not modified."]
